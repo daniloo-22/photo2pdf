@@ -1,0 +1,37 @@
+Crea un'app Python con UI grafica (customtkinter, dark mode) chiamata "Photo2Pdf". Compilala in .exe con PyInstaller --onefile --windowed.
+
+FUNZIONALITÀ PRINCIPALI:
+- Importa file multipli tramite filedialog.askopenfilenames(): immagini (PNG, JPG, JPEG, WEBP, BMP, TIFF), PDF esistenti e altri file convertibili
+- Lista file importati con possibilità di riordinare (bottoni ↑ ↓ per ogni elemento + bottone 🗑 per rimuovere singolo file)
+- Anteprima del file selezionato nella lista (thumbnail per immagini, icona pagina per PDF)
+- Al momento della generazione, i PDF esistenti vengono uniti insieme alle immagini nell'ordine della lista
+- Output: singolo file PDF nella cartella e con il nome scelti dall'utente
+
+IMPOSTAZIONI:
+- Qualità immagini (slider 10-100, default 85)
+- Compressione PDF (checkbox: alta/media/bassa)
+- Orientamento pagina: Auto (rileva dal contenuto), Portrait, Landscape — radio buttons
+- Nome file output (campo testo, default "output.pdf")
+- Cartella output: campo testo + bottone 📁 filedialog.askdirectory()
+
+UI (customtkinter dark, stile coerente con BShot):
+- Header con titolo "Photo2Pdf"
+- Bottone "➕ Aggiungi file" prominente (accetta tutti i tipi supportati)
+- Lista scrollabile dei file importati con thumbnail, nome file, tipo, bottoni ↑ ↓ 🗑
+- Card impostazioni (qualità, compressione, orientamento, nome output, cartella)
+- Bottone "📄 Crea PDF" (verde, grande, in basso)
+- Progress bar durante la creazione
+- Label stato (verde successo, rosso errore con messaggio)
+
+TECH STACK: Python 3.11, customtkinter, Pillow, pypdf2 (o pypdf), img2pdf, PyInstaller
+
+Gestione errori:
+- File non supportato → mostra errore nella label stato
+- Cartella output non esistente → creala automaticamente
+- Nessun file in lista → disabilita bottone "Crea PDF"
+
+Dopo il codice in main.py esegui:
+pip install customtkinter pillow pypdf img2pdf pyinstaller
+pyinstaller --onefile --windowed --name Photo2Pdf main.py
+
+Exe finale: dist/Photo2Pdf.exe
